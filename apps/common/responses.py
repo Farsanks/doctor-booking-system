@@ -1,0 +1,14 @@
+from rest_framework.response import Response
+from rest_framework import status
+
+
+def success_response(data=None, message="Success", status_code=status.HTTP_200_OK):
+    return Response({"success": True, "message": message, "data": data}, status=status_code)
+
+
+def created_response(data=None, message="Created successfully"):
+    return success_response(data, message, status.HTTP_201_CREATED)
+
+
+def no_content_response(message="Deleted successfully"):
+    return Response({"success": True, "message": message}, status=status.HTTP_204_NO_CONTENT)
